@@ -41,7 +41,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "pre-commit"]
+# ruff >= 0.17.7: the `lint.ignore` selector `non-lowercase-parameter-name` is unknown to older releases; keep the
+# floor and the ruff-pre-commit rev in .pre-commit-config.yaml on the same version.
+dev = ["pytest", "ruff>=0.17.7", "pre-commit"]
 
 [project.scripts]
 bloom = "bloom.cli:app"
@@ -87,7 +89,7 @@ select = [
 ]
 
 ignore = [
-    "invalid-argument-name",  # argument name should be lowercase; fine for matrices
+    "non-lowercase-parameter-name",  # N803 (`invalid-argument-name` before ruff 0.17.7); fine for matrices
     "non-lowercase-variable-in-function",  # variable name should be lowercase; fine for matrices
     "numpy-legacy-random", # allow calls to np.random; could cause slightly different results
     "lowercase-imported-as-non-lowercase",

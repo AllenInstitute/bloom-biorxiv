@@ -7,6 +7,13 @@ through `MANIFEST.json` (`hyacinth`, `mm10-evo2-v1`, `examples-v2`). Planned wor
 
 ## [Unreleased]
 
+### Fixed
+
+- Lint gate (`scripts/check.sh`, CI `check` job) with ruff 0.17.7, which renamed rule N803 from
+  `invalid-argument-name` to `non-lowercase-parameter-name` and reports the old selector as `renamed-rule` (RUF202):
+  the `lint.ignore` entry uses the new name, the `dev` extra requires `ruff>=0.17.7`, and the ruff pre-commit hook
+  moves from `v0.17.5` to `v0.17.7`.
+
 ## [0.1.0] - 2026-11-14
 
 First public inference release — the companion code of the Bloom preprint
